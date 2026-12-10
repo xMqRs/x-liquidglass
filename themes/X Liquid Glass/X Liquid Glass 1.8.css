@@ -1,0 +1,178 @@
+/*
+  X Liquid Glass 1.8
+  Created by xMqR
+  Repository: https://github.com/xMqRs/x-liquidglass
+
+  A transparent liquid glass theme for Fluxer: pop-ups, menus, profiles, settings and tooltips become clear glass with a light blur, a slight background distortion and a thin white edge line.
+*/
+
+:root {
+  --xlg-glass: color-mix(in srgb, var(--background-primary, #050506) 28%, transparent);
+  --xlg-line:  color-mix(in srgb, var(--text-primary, #ffffff) 24%, transparent);
+  --xlg-mini:  color-mix(in srgb, var(--text-primary, #ffffff) 5%, transparent);
+  --xlg-shadow: 0 12px 32px rgba(0, 0, 0, 0.30);
+  --xlg-fx: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='xlg' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.007 0.011' numOctaves='2' seed='4' result='n'/><feDisplacementMap in='SourceGraphic' in2='n' scale='22' xChannelSelector='R' yChannelSelector='G' result='d'/><feGaussianBlur in='d' stdDeviation='3'/></filter></svg>#xlg");
+}
+
+html.theme-coal {
+  --background-primary:          #050506 !important;
+  --background-secondary:        #050506 !important;
+  --background-secondary-alt:    #050506 !important;
+  --background-secondary-lighter:#050506 !important;
+  --background-tertiary:         #050506 !important;
+  --background-header-primary:   #050506 !important;
+  --background-header-secondary: #050506 !important;
+  --bg-primary:   #050506 !important;
+  --bg-secondary: #050506 !important;
+  --bg-tertiary:  #050506 !important;
+  background: #050506 !important;
+}
+html.theme-coal body,
+html.theme-coal #root {
+  background: #050506 !important;
+}
+
+[data-flx="ui.popover.popouts.popout-item.popout"],
+[data-flx="ui.action-menu.context-menu.popup"],
+[data-flx="ui.tooltip.tooltip.tooltip-container.tooltip"],
+[data-flx="messaging.reaction-tooltip.div"],
+[data-flx="app.modal.surface"] > :first-child:not([data-flx="user.user-profile-modal.modal-root"]),
+[data-flx="user.user-profile-modal.div"],
+[data-flx="channel.autocomplete.container.key-down"],
+[data-flx="lexical.composer.selection-formatting-toolbar.selection-toolbar-surface.toolbar"],
+[data-flx="voice.stream-spectators-popout.card"],
+[data-flx="voice.stream-watch-hover-popout.div"],
+[data-flx="channel.message-search-bar.message-search-bar.popout-inner"],
+[data-flx="channel.voice-message-recorder.hold-tooltip"],
+[data-flx="app.user-area.user-area-inner.section"],
+[data-flx="channel.message-action-bar.message-action-bar-core.action-bar"] {
+  background: var(--xlg-glass) !important;
+  -webkit-backdrop-filter: var(--xlg-fx);
+  backdrop-filter: var(--xlg-fx);
+  border-color: transparent !important;
+  outline: 1px solid var(--xlg-line) !important;
+  outline-offset: -1px;
+  box-shadow: var(--xlg-shadow) !important;
+}
+
+[data-flx="ui.popover.popouts.popout-item.popout"],
+[data-flx="ui.action-menu.context-menu.popup"],
+[data-flx="ui.tooltip.tooltip.tooltip-container.tooltip"],
+[data-flx="app.modal.surface"] > :first-child,
+[data-flx="channel.autocomplete.container.key-down"],
+[data-flx="lexical.composer.selection-formatting-toolbar.selection-toolbar-surface.toolbar"],
+[data-flx="channel.message-search-bar.message-search-bar.popout-inner"],
+[data-flx="app.user-area.user-area-inner.section"] {
+  --background-primary: transparent;
+  --background-secondary: transparent;
+  --background-secondary-alt: transparent;
+  --background-secondary-lighter: transparent;
+  --background-tertiary: transparent;
+  --background-header-primary: transparent;
+  --background-header-secondary: transparent;
+  --form-surface-background: var(--xlg-mini);
+  --panel-control-bg: var(--xlg-mini);
+  --background-modifier-accent: var(--xlg-line);
+  --floating-surface-ring-color: var(--xlg-line);
+}
+
+[data-flx="user.profile.profile-card.profile-card-layout.profile-card"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+[data-flx="user.user-profile-modal.div"] {
+  --background-primary: transparent;
+}
+
+[data-flx="app.user-area.user-area-inner.section"] {
+  box-shadow: var(--xlg-shadow) !important;
+}
+
+[class*="__tooltipPointer___"] {
+  display: none !important;
+}
+
+[role="menuitem"], [role="option"], [role="tab"], a, button {
+  transition: background-color .18s ease, opacity .15s ease, scale .12s ease;
+}
+button:active { scale: .96; }
+[role="menuitem"]:active, [role="option"]:active, [role="tab"]:active, a:active { opacity: .6; }
+
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.30);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  animation: xmqr-veil 3s ease forwards;
+}
+html::after {
+  content: "Theme created with ♥ by xMqR";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: 2147483647;
+  pointer-events: none;
+  padding: 18px 28px;
+  white-space: nowrap;
+  font: 600 20px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f2f2f4;
+  background: rgba(5, 5, 6, 0.40);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  animation: xmqr-card 3s ease forwards;
+}
+body::after {
+  content: "github.com/xMqRs/x-liquidglass";
+  position: fixed;
+  top: calc(50% + 46px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  padding: 6px 14px;
+  white-space: nowrap;
+  font: 500 12px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: rgba(242, 242, 244, 0.78);
+  background: rgba(5, 5, 6, 0.40);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  opacity: 0;
+  visibility: hidden;
+  animation: xmqr-card 3s ease forwards;
+}
+@keyframes xmqr-veil {
+  0%   { opacity: 0; visibility: visible; }
+  12%  { opacity: 1; visibility: visible; }
+  80%  { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes xmqr-card {
+  0%   { opacity: 0; visibility: visible; scale: .92; }
+  14%  { opacity: 1; visibility: visible; scale: 1; }
+  80%  { opacity: 1; visibility: visible; scale: 1; }
+  100% { opacity: 0; visibility: hidden;  scale: 1.04; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
